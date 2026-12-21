@@ -19,7 +19,7 @@ A fully functional Minesweeper game built in Python with an intelligent AI solve
 
 ## ✨ Features
 
-### Minesweeper Game (`minesweeper.py`)
+### Minesweeper Game (`minesweeper_game.py`)
 - ✅ Classic Minesweeper gameplay
 - ✅ Three difficulty levels (Easy, Medium, Hard)
 - ✅ Intuitive GUI with color-coded numbers
@@ -78,7 +78,7 @@ cd minesweeper-game
 ```
 
 2. Save both Python files in this folder:
-   - `minesweeper.py` (regular game)
+   - `minesweeper_game.py` (regular game)
    - `minesweeper_solver.py` (AI solver version)
 
 ### Step 3: Verify Installation
@@ -96,12 +96,12 @@ python -m tkinter
 ### Running the Regular Game
 
 ```bash
-python minesweeper.py
+python minesweeper_game.py
 ```
 
 **Or on some systems:**
 ```bash
-python3 minesweeper.py
+python3 minesweeper_game.py
 ```
 
 ### Running the AI Solver Version
@@ -149,14 +149,14 @@ Reveal all cells that don't contain mines without clicking on any mines.
 
 The AI solver uses multiple strategies in order of reliability:
 
-#### 1. **Deterministic Logic** (100% accurate)
+#### 1. **Deterministic Logic** (assumes correct flags)
 - **Safe Cell Identification**: If a cell's number equals its flagged neighbors, all remaining neighbors are safe
 - **Mine Identification**: If unrevealed neighbors equal the remaining mine count, flag them all
 
 #### 2. **Probability Analysis** (used when logic isn't enough)
-- Calculates mine probability for each frontier cell
+- Estimates risk by averaging local mine fractions for each frontier cell. These are heuristic scores, not exact probabilities.
 - Considers constraints from multiple neighboring revealed cells
-- Clicks the cell with the lowest mine probability
+- Chooses a lowest-risk cell, breaking ties randomly
 
 #### 3. **Random Guessing** (last resort)
 - When no logical deduction is possible, makes an educated guess
@@ -195,14 +195,14 @@ Click "Step" button → AI makes one move
 ```
 minesweeper-game/
 │
-├── minesweeper.py           # Regular Minesweeper game
+├── minesweeper_game.py           # Regular Minesweeper game
 ├── minesweeper_solver.py    # AI Solver version
 └── README.md                # This file
 ```
 
 ## 🎮 Controls
 
-### Minesweeper Game (`minesweeper.py`)
+### Minesweeper Game (`minesweeper_game.py`)
 
 | Action | Control |
 |--------|---------|

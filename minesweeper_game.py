@@ -163,6 +163,8 @@ class Minesweeper:
             self.buttons[r][c].config(text='', bg='#95a5a6')
             self.flags_placed -= 1
         else:
+            if self.flags_placed >= self.num_mines:
+                return
             self.flagged[r][c] = True
             self.buttons[r][c].config(text='🚩', fg='red', bg='#f39c12')
             self.flags_placed += 1
